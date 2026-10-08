@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "jg-store-dev",
+    "dev": "jg-store-dev",
+    "prod": "jg-store-2f14f"
+  }
+}
