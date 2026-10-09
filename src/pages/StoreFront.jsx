@@ -4,7 +4,7 @@ import { db } from '../firebase';
 import ProductArt from '../components/ProductArt';
 import '../App.css';
 
-const DEFAULT_IMG = 'https://via.placeholder.com/200x200/111827/00f2fe?text=Foto';
+const DEFAULT_IMG = '/placeholder.svg';
 
 export default function StoreFront() {
   // Estado para los Ajustes Dinámicos (WhatsApp y Envíos)
