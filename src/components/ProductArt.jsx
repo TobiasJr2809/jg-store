@@ -52,7 +52,7 @@ export default function ProductArt({ type, hue = 0 }) {
   };
 
   return (
-    <svg viewBox="0 0 200 200" style={{ filter: `hue-rotate(${hue}deg)` }}>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 200 200" style={{ filter: `hue-rotate(${hue}deg)` }}>
       {shapes[type] || shapes.case}
     </svg>
   );
