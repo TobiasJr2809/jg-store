@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { collection, onSnapshot, addDoc, deleteDoc, doc, updateDoc, setDoc } from 'firebase/firestore';
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth';
-import { db, auth } from '../firebase';
+import { db } from '../firebase';
+import { auth } from '../firebaseAuth';
 import '../Admin.css';
 
 const CATEGORIAS_PERMITIDAS = ["Audífonos", "Diademas", "Bafles", "Accesorios", "Cargadores", "Smartwatches", "Power-Bank"];

@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import StoreFront from './pages/StoreFront';
-import AdminPanel from './pages/AdminPanel';
+
+// El panel (y la autenticación de Firebase) solo se descargan al entrar a /admin
+const AdminPanel = lazy(() => import('./pages/AdminPanel'));
 
 function App() {
   return (
@@ -11,7 +13,14 @@ function App() {
         <Route path="/" element={<StoreFront />} />
         
         {/* Ruta para ti */}
-        <Route path="/admin" element={<AdminPanel />} />
+        <Route
+          path="/admin"
+          element={
+            <Suspense fallback={<p style={{ padding: '2rem', color: '#8b97b3' }}>Cargando panel…</p>}>
+              <AdminPanel />
+            </Suspense>
+          }
+        />
       </Routes>
     </Router>
   );
